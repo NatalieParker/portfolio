@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Languages",
+    "skills": ["Python", "C++", "Java", "JavaScript", "TypeScript", "C#", "Lua"]
+  },
+  {
+    "name": "Web & Mobile",
+    "skills": ["React", "Next.js", "HTML/CSS", "REST APIs", "Responsive Design"]
+  },
+  {
+    "name": "Game Development",
+    "skills": ["Unity", "Roblox Studio", "Game Design", "Lua Scripting"]
+  },
+  {
+    "name": "Tools",
+    "skills": ["Git", "GitHub", "Docker", "VS Code", "Linux", "CI/CD"]
+  },
+  {
+    "name": "Coursework",
+    "skills": [
+      "Data Structures",
+      "Algorithms",
+      "Operating Systems",
+      "Computer Architecture",
+      "Software Engineering"
+    ]
+  }
+]
