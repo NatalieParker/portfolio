@@ -1,3 +1,4 @@
+import MotionReplay from "../components/MotionReplay";
 import ProjectCard from "../components/ProjectCard";
 
 export default function HomePage() {
@@ -49,6 +50,8 @@ export default function HomePage() {
           <div className="featured-grid">
             <ProjectCard
               variant="capstone"
+              preview={<MotionReplay />}
+              demoUrl="https://stemgames.online/games/human-motion"
               category="Collaborative LLNL capstone"
               title="Acceleration Simulator"
               description="I developed a browser-based physics game that pairs a phone with a desktop session and visualizes the phone’s motion in real time."

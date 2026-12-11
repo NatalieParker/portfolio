@@ -328,30 +328,98 @@ h3 {
 }
 
 .capstone {
+  display: grid;
   grid-column: 1 / -1;
-  border-color: var(--dark);
-  background: radial-gradient(ellipse at 100% 100%, #53307d, var(--dark) 70%);
-  color: var(--on-dark);
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
 }
 
 .capstone .project-body {
-  max-width: 48rem;
+  align-self: center;
 }
 
-.capstone p {
-  color: var(--on-dark-muted);
+.project-demo {
+  margin-top: 1rem;
 }
 
-.capstone .kicker, .capstone summary {
+.motion-replay {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 2.4vw, 1.55rem);
+  background: var(--dark);
+  color: var(--on-dark);
+}
+
+.motion-title, .motion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.motion-title span:first-child {
+  font: 700 0.84rem/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.motion-title span:last-child {
   color: var(--highlight);
 }
 
-.capstone details {
-  border-color: var(--on-dark-line);
+.motion-units {
+  margin: 0.7rem 0 0;
+  color: var(--on-dark-muted);
+  font-size: 0.88rem;
 }
 
-.capstone summary:focus-visible {
+.motion-chart {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 21vw, 15.5rem);
+  margin-block: 0.35rem 0.65rem;
+}
+
+.motion-controls {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--on-dark-line);
+  color: var(--on-dark-muted);
+}
+
+.motion-controls button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--highlight);
+  border-radius: 5px;
+  background: var(--highlight);
+  color: var(--dark);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.motion-controls button:hover {
+  background: var(--on-dark);
+}
+
+.motion-controls button:focus-visible {
   outline-color: var(--highlight);
+}
+
+.motion-controls button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.motion-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .project-band {
@@ -496,7 +564,7 @@ h3 {
     gap: 0.2rem 1rem;
   }
 
-  .hero, .featured-grid, .project-grid, .background {
+  .hero, .featured-grid, .project-grid, .background, .capstone {
     grid-template-columns: minmax(0, 1fr);
   }
 
