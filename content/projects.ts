@@ -3,11 +3,27 @@ type ProjectLink = {
   href: string;
 };
 
-type ProjectMedia =
-  | { kind: "image"; src: string; alt: string; width: number; height: number }
-  | { kind: "video"; src: string; poster?: string };
+type ProjectImage = {
+  kind: "image";
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+};
 
-export type Project = {
+type ProjectVideo = {
+  kind: "video";
+  src: string;
+  label: string;
+  poster?: string;
+  caption?: string;
+  captions?: { src: string; language: string; label: string };
+};
+
+export type ProjectMedia = ProjectImage | ProjectVideo;
+
+export type Project<Media extends ProjectMedia = ProjectMedia> = {
   id: string;
   title: string;
   description: string;
@@ -16,26 +32,50 @@ export type Project = {
   contributions?: readonly string[];
   links?: readonly ProjectLink[];
   illustration?: "tv" | "space" | "graph";
-  media?: ProjectMedia;
+  media?: readonly Media[];
+};
+
+const merchantTablet: Project<ProjectVideo> = {
+  id: "merchant-tablet",
+  title: "MerchantTablet",
+  category: "Android app · Java",
+  description: "I led development of a published Android tablet app that lets merchants award loyalty points at checkout.",
+  contributions: [
+    "Integrated Firebase sign-in, employee verification, and REST APIs.",
+    "Built loyalty transactions, input validation, and error feedback.",
+  ],
+  links: [
+    {
+      label: "View MerchantTablet code",
+      href: "https://github.com/NatalieParker/MerchantTablet",
+    },
+  ],
+};
+
+export const accelerationSimulator: Project = {
+  id: "acceleration-simulator",
+  title: "Acceleration Simulator",
+  description:
+    "I built a physics game that pairs a phone with a desktop session using a QR code. Students move the phone and see its acceleration plotted in real time.",
+  stack: ["Supabase Realtime", "Chart.js"],
+  media: [],
 };
 
 export const featuredProjects: readonly Project[] = [
   {
-    id: "acceleration-simulator",
-    title: "Acceleration Simulator",
-    category: "Collaborative LLNL capstone",
-    description: "I developed a browser-based physics game that pairs a phone with a desktop session and visualizes the phone’s motion in real time.",
-    stack: ["React", "Next.js", "Supabase Realtime", "Chart.js"],
+    id: "llnl-stem-games-portal",
+    title: "LLNL STEM Games Portal",
+    category: "UC Merced team capstone · Spring 2026",
+    description:
+      "Our team built a browser-based library of interactive STEM games for Lawrence Livermore National Laboratory. Students could discover and play games in one place, get AI-guided hints, and use phone sensors in select games. I worked on the main portal as a full-stack developer and database designer.",
+    stack: ["React", "Next.js", "Supabase", "Jest"],
     contributions: [
-      "Built QR pairing and real-time sensor interactions.",
-      "Implemented authenticated save and load flows, integrated messaging between the game and portal, and added Jest tests.",
+      "Implemented authenticated APIs to save and load game data in Supabase.",
+      "Built the iframe messaging that connected Acceleration Simulator to the portal’s data-saving flow.",
+      "Implemented the feedback submission and email workflow, and added Jest tests for the feedback API.",
+      "Contributed to the Supabase setup and built a way to seed the game catalog.",
     ],
-    links: [
-      {
-        label: "Open live demo",
-        href: "https://stemgames.online/games/human-motion",
-      },
-    ],
+    media: [],
   },
   {
     id: "jayu-merchant-tools",
@@ -47,19 +87,10 @@ export const featuredProjects: readonly Project[] = [
       "Managed configuration and feature flags with NgRx, refactored shared components, and updated unit tests.",
     ],
   },
-  {
-    id: "merchant-tablet",
-    title: "MerchantTablet",
-    category: "Android app · Java",
-    description: "I led development of a published Android tablet app that lets merchants award loyalty points at checkout.",
-    contributions: [
-      "Integrated Firebase sign-in, employee verification, and REST APIs.",
-      "Built loyalty transactions, input validation, and error feedback.",
-    ],
-  },
 ];
 
 export const moreProjects: readonly Project[] = [
+  merchantTablet,
   {
     id: "webtv",
     title: "WebTV",

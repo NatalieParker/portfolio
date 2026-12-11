@@ -1,6 +1,24 @@
-import MotionReplay from "../components/MotionReplay";
 import ProjectCard from "../components/ProjectCard";
-import { featuredProjects, moreProjects } from "../content/projects";
+import ProjectGallery from "../components/ProjectGallery";
+import { accelerationSimulator, featuredProjects, moreProjects } from "../content/projects";
+
+function SimulatorContribution() {
+  return (
+    <aside className="capstone-contribution" aria-labelledby={accelerationSimulator.id}>
+      <div className="capstone-contribution-copy">
+        <p className="kicker">My game contribution</p>
+        <h4 id={accelerationSimulator.id}>{accelerationSimulator.title}</h4>
+        <p>{accelerationSimulator.description}</p>
+        {accelerationSimulator.stack && (
+          <p className="project-stack">{accelerationSimulator.stack.join(" · ")}</p>
+        )}
+      </div>
+      {accelerationSimulator.media && (
+        <ProjectGallery title={accelerationSimulator.title} slides={accelerationSimulator.media} leadWith="image" />
+      )}
+    </aside>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -50,14 +68,14 @@ export default function HomePage() {
           <h2 id="work-title">Featured work</h2>
           <div className="featured-grid">
             {featuredProjects.map((project) => {
-              const isCapstone = project.id === "acceleration-simulator";
+              const isCapstone = project.id === "llnl-stem-games-portal";
 
               return (
                 <ProjectCard
                   key={project.id}
                   project={project}
-                  variant={isCapstone ? "capstone" : undefined}
-                  preview={isCapstone ? <MotionReplay /> : undefined}
+                  variant={isCapstone ? "capstone" : "feature"}
+                  sideContent={isCapstone ? <SimulatorContribution /> : undefined}
                 />
               );
             })}
