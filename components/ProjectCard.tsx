@@ -1,28 +1,15 @@
 import type { ReactNode } from "react";
+import type { Project } from "../content/projects";
 
 type ProjectCardProps = {
-  title: string;
-  description: string;
-  category?: string;
-  stack?: string;
-  contributions?: readonly string[];
+  project: Project;
   variant?: "capstone";
-  illustration?: "tv" | "space" | "graph";
   preview?: ReactNode;
-  demoUrl?: string;
 };
 
-export default function ProjectCard({
-  title,
-  description,
-  category,
-  stack,
-  contributions,
-  variant,
-  illustration,
-  preview,
-  demoUrl,
-}: ProjectCardProps) {
+export default function ProjectCard({ project, variant, preview }: ProjectCardProps) {
+  const { title, description, category, stack, contributions, illustration, links } = project;
+
   return (
     <article className={variant === "capstone" ? "project-card capstone" : "project-card"}>
       {preview}
@@ -35,12 +22,12 @@ export default function ProjectCard({
         {category && <p className="kicker">{category}</p>}
         <h3>{title}</h3>
         <p>{description}</p>
-        {stack && <p className="project-stack">{stack}</p>}
-        {demoUrl && (
-          <a className="button button-primary project-demo" href={demoUrl}>
-            Open live demo
+        {stack && <p className="project-stack">{stack.join(" · ")}</p>}
+        {links?.map(({ href, label }) => (
+          <a key={href} className="button button-primary project-demo" href={href}>
+            {label}
           </a>
-        )}
+        ))}
         {contributions && (
           <details>
             <summary>My contribution</summary>

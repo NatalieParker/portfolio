@@ -1,5 +1,6 @@
 import MotionReplay from "../components/MotionReplay";
 import ProjectCard from "../components/ProjectCard";
+import { featuredProjects, moreProjects } from "../content/projects";
 
 export default function HomePage() {
   return (
@@ -48,37 +49,18 @@ export default function HomePage() {
         <section id="work" className="wrap section featured" aria-labelledby="work-title">
           <h2 id="work-title">Featured work</h2>
           <div className="featured-grid">
-            <ProjectCard
-              variant="capstone"
-              preview={<MotionReplay />}
-              demoUrl="https://stemgames.online/games/human-motion"
-              category="Collaborative LLNL capstone"
-              title="Acceleration Simulator"
-              description="I developed a browser-based physics game that pairs a phone with a desktop session and visualizes the phone’s motion in real time."
-              stack="React · Next.js · Supabase Realtime · Chart.js"
-              contributions={[
-                "Built QR pairing and real-time sensor interactions.",
-                "Implemented authenticated save and load flows, integrated messaging between the game and portal, and added Jest tests.",
-              ]}
-            />
-            <ProjectCard
-              category="Frontend internship · December 2024–May 2026"
-              title="Jayu merchant tools"
-              description="I developed features for customer management, loyalty rewards, email campaigns, and marketing automation in Angular and TypeScript."
-              contributions={[
-                "Built customer segmentation, dynamic form validation, and workflows for rewarding multiple customers.",
-                "Managed configuration and feature flags with NgRx, refactored shared components, and updated unit tests.",
-              ]}
-            />
-            <ProjectCard
-              category="Android app · Java"
-              title="MerchantTablet"
-              description="I led development of a published Android tablet app that lets merchants award loyalty points at checkout."
-              contributions={[
-                "Integrated Firebase sign-in, employee verification, and REST APIs.",
-                "Built loyalty transactions, input validation, and error feedback.",
-              ]}
-            />
+            {featuredProjects.map((project) => {
+              const isCapstone = project.id === "acceleration-simulator";
+
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  variant={isCapstone ? "capstone" : undefined}
+                  preview={isCapstone ? <MotionReplay /> : undefined}
+                />
+              );
+            })}
           </div>
         </section>
 
@@ -86,23 +68,9 @@ export default function HomePage() {
           <div className="wrap">
             <h2 id="projects-title">More projects</h2>
             <div className="project-grid">
-              <ProjectCard
-                title="WebTV"
-                description="A team-built site for tracking, rating, and reviewing TV shows."
-                stack="Python · Flask · SQLAlchemy"
-                illustration="tv"
-              />
-              <ProjectCard
-                title="Space Shooter"
-                description="A space shooter game built in Python with Pygame."
-                illustration="space"
-              />
-              <ProjectCard
-                title="Graphing Equations Game"
-                description="A web game for practicing how equations translate to graphs."
-                stack="JavaScript · Flask"
-                illustration="graph"
-              />
+              {moreProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
             </div>
           </div>
         </section>
