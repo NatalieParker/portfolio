@@ -8,9 +8,10 @@ type ProjectGalleryProps = {
   title: string;
   slides: readonly ProjectMedia[];
   leadWith?: ProjectMedia["kind"];
+  scrollImages?: boolean;
 };
 
-export default function ProjectGallery({ title, slides, leadWith }: ProjectGalleryProps) {
+export default function ProjectGallery({ title, slides, leadWith, scrollImages }: ProjectGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   if (slides.length === 0) return null;
 
@@ -19,6 +20,10 @@ export default function ProjectGallery({ title, slides, leadWith }: ProjectGalle
     : slides;
   const index = activeIndex % slides.length;
   const slide = orderedSlides[index];
+  const scrollImage = scrollImages && slide.kind === "image";
+  const showPreviews = Boolean(leadWith && orderedSlides.length > 1);
+  const fullSizeImage = leadWith && slide.kind === "image" ? slide.src : undefined;
+  const caption = showPreviews && fullSizeImage ? undefined : slide.caption;
 
   function moveSlide(direction: number) {
     setActiveIndex((current) => (current + direction + slides.length) % slides.length);
@@ -26,7 +31,13 @@ export default function ProjectGallery({ title, slides, leadWith }: ProjectGalle
 
   return (
     <figure className="project-gallery" aria-label={`${title} work samples`}>
-      <div className="gallery-stage" key={index}>
+      <div
+        className={scrollImage ? "gallery-stage gallery-stage-scroll" : "gallery-stage"}
+        key={index}
+        tabIndex={scrollImage ? 0 : undefined}
+        role={scrollImage ? "region" : undefined}
+        aria-label={scrollImage ? "Scrollable project image" : undefined}
+      >
         {slide.kind === "image" ? (
           <Image src={slide.src} alt={slide.alt} width={slide.width} height={slide.height} />
         ) : (
@@ -51,7 +62,7 @@ export default function ProjectGallery({ title, slides, leadWith }: ProjectGalle
         )}
       </div>
 
-      {leadWith && orderedSlides.length > 1 && (
+      {showPreviews && (
         <ul className="gallery-previews" aria-label={`${title} media`}>
           {orderedSlides.map((entry, entryIndex) => {
             const preview = entry.kind === "image" ? entry.src : entry.poster;
@@ -80,10 +91,10 @@ export default function ProjectGallery({ title, slides, leadWith }: ProjectGalle
         </div>
       )}
 
-      {(slide.caption || (leadWith && slide.kind === "image")) && (
+      {(caption || fullSizeImage) && (
         <figcaption>
-          {slide.caption && <span>{slide.caption}</span>}
-          {leadWith && slide.kind === "image" && <a href={slide.src}>View full-size screenshot</a>}
+          {caption && <span>{caption}</span>}
+          {fullSizeImage && <a href={fullSizeImage}>View full-size image</a>}
         </figcaption>
       )}
     </figure>

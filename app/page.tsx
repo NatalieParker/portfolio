@@ -50,9 +50,11 @@ export default function HomePage() {
               Frontend engineer.<br />Building toward full-stack.
             </p>
             <p className="hero-copy">
-              I’m a UC Merced computer science and engineering graduate. My work
-              spans web tools for merchants, an Android loyalty app, and a physics
-              game you control with your phone.
+              I’m a UC Merced computer science and engineering graduate who enjoys
+              building intuitive interfaces and understanding the systems behind
+              them. I’ve worked with TypeScript and JavaScript across Angular,
+              React, and Next.js, and have experience with Java, Python, SQL,
+              and REST APIs.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">Explore my work</a>

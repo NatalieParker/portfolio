@@ -67,7 +67,7 @@ export const featuredProjects: readonly Project[] = [
     title: "LLNL STEM Games Portal",
     category: "UC Merced team capstone · Spring 2026",
     description:
-      "Our team built a browser-based library of interactive STEM games for Lawrence Livermore National Laboratory. Students could discover and play games in one place, get AI-guided hints, and use phone sensors in select games. I worked on the main portal as a full-stack developer and database designer.",
+      "Our UC Merced team partnered with Lawrence Livermore National Laboratory to make hands-on STEM learning more accessible to high school and undergraduate students. We built a free browser portal with eight educational games, AI coaches that offered hints and adaptive feedback, and phone-sensor gameplay in Acceleration Simulator. We also explored how building games with AI could help students learn STEM. I worked on the shared portal and database.",
     stack: ["React", "Next.js", "Supabase", "Jest"],
     contributions: [
       "Implemented authenticated APIs to save and load game data in Supabase.",
@@ -75,7 +75,32 @@ export const featuredProjects: readonly Project[] = [
       "Implemented the feedback submission and email workflow, and added Jest tests for the feedback API.",
       "Contributed to the Supabase setup and built a way to seed the game catalog.",
     ],
-    media: [],
+    media: [
+      {
+        kind: "image",
+        src: "/portfolio/media/llnl-stem-games/portal-homepage.webp",
+        alt: "Full LLNL STEM Games homepage with the welcome banner, Quick Play search, subject filters, and game catalog.",
+        width: 3024,
+        height: 6957,
+        caption: "STEM Games portal homepage",
+      },
+      {
+        kind: "image",
+        src: "/portfolio/media/llnl-stem-games/matrix-meadow-academy.webp",
+        alt: "Matrix Meadow Academy game page in the STEM Games portal, showing a monster-scaling challenge and game details.",
+        width: 3024,
+        height: 3704,
+        caption: "Matrix Meadow Academy game page",
+      },
+      {
+        kind: "image",
+        src: "/portfolio/media/llnl-stem-games/capstone-poster.webp",
+        alt: "Advancing STEM Education via AI-Generated Games poster with the project goals, software stack, eight games, team, and mentor.",
+        width: 3151,
+        height: 4200,
+        caption: "Capstone poster",
+      },
+    ],
   },
   {
     id: "jayu-merchant-tools",

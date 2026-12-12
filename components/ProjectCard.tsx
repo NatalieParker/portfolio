@@ -10,6 +10,15 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project, variant, sideContent }: ProjectCardProps) {
   const { title, description, category, stack, contributions, illustration, links } = project;
+  const isCapstone = variant === "capstone";
+  const contributionTitle = isCapstone ? "My portal contributions" : "My contribution";
+  const contributionList = contributions && (
+    <ul>
+      {contributions.map((contribution) => (
+        <li key={contribution}>{contribution}</li>
+      ))}
+    </ul>
+  );
 
   return (
     <article className={variant ? `project-card ${variant}` : "project-card"}>
@@ -30,19 +39,31 @@ export default function ProjectCard({ project, variant, sideContent }: ProjectCa
             </a>
           ))}
         </div>
-        {contributions && (
-          <details open={variant !== undefined}>
-            <summary>{variant === "capstone" ? "My portal contributions" : "My contribution"}</summary>
-            <ul>
-              {contributions.map((contribution) => (
-                <li key={contribution}>{contribution}</li>
-              ))}
-            </ul>
-          </details>
+        {contributionList && (
+          <>
+            {isCapstone && (
+              <div className="project-contributions portal-contributions-desktop">
+                <h4 className="portal-contributions-heading">{contributionTitle}</h4>
+                {contributionList}
+              </div>
+            )}
+            <details
+              className={isCapstone ? "project-contributions portal-contributions-mobile" : "project-contributions"}
+              open={variant !== undefined}
+            >
+              <summary>{contributionTitle}</summary>
+              {contributionList}
+            </details>
+          </>
         )}
       </div>
       {project.media && (
-        <ProjectGallery title={title} slides={project.media} leadWith={variant === "capstone" ? "video" : undefined} />
+        <ProjectGallery
+          title={title}
+          slides={project.media}
+          leadWith={isCapstone ? "video" : undefined}
+          scrollImages={isCapstone}
+        />
       )}
       {sideContent}
     </article>
