@@ -131,9 +131,29 @@ export const moreProjects: readonly Project[] = [
   },
   {
     id: "graphing-equations",
-    title: "Graphing Equations Game",
-    description: "A web game for practicing how equations translate to graphs.",
-    stack: ["JavaScript", "Flask"],
-    illustration: "graph",
+    title: "Graphscape",
+    category: "LLNL STEM Games capstone prototype",
+    description:
+      "I built Graphscape to help students see how equations shape graphs. Players write a function whose graph passes through a target point on a coordinate grid while avoiding obstacles. The project stayed a standalone prototype. In the Flask-backed version, Gemini suggested a path students could study and try to recreate with their own equation.",
+    stack: ["HTML", "CSS", "JavaScript", "Canvas API", "math.js", "Flask", "Gemini API", "KAPLAY (prototype)", "Vite (development)"],
+    links: [
+      {
+        label: "Play Graphscape",
+        href: "https://natalieparker.github.io/Graphing-Equations-Game/",
+      },
+      {
+        label: "View Graphscape code",
+        href: "https://github.com/NatalieParker/Graphing-Equations-Game",
+      },
+    ],
+    media: [
+      {
+        kind: "image",
+        src: "/portfolio/media/graphscape/gameplay.webp",
+        alt: "Graphscape gameplay showing a blue target point and orange obstacles on a coordinate grid, with equation input and calculator controls.",
+        width: 1875,
+        height: 1109,
+      },
+    ],
   },
 ];

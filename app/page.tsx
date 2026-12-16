@@ -47,7 +47,7 @@ export default function HomePage() {
             <p className="kicker">Software engineer · San Diego, CA</p>
             <h1 id="name">Natalie Parker</h1>
             <p className="hero-lead">
-              Frontend engineer.<br />Building toward full-stack.
+              Software | Frontend Engineer
             </p>
             <p className="hero-copy">
               I’m a UC Merced computer science and engineering graduate who enjoys

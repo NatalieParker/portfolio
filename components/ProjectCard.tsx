@@ -33,11 +33,15 @@ export default function ProjectCard({ project, variant, sideContent }: ProjectCa
           <h3>{title}</h3>
           <p>{description}</p>
           {stack && <p className="project-stack">{stack.join(" · ")}</p>}
-          {links?.map(({ href, label }) => (
-            <a key={href} className="button button-primary project-demo" href={href}>
-              {label}
-            </a>
-          ))}
+          {links && links.length > 0 && (
+            <div className="project-links">
+              {links.map(({ href, label }) => (
+                <a key={href} className="button button-primary" href={href}>
+                  {label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
         {contributionList && (
           <>
