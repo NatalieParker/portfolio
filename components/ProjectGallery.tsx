@@ -22,7 +22,7 @@ export default function ProjectGallery({ title, slides, leadWith, scrollImages }
   const slide = orderedSlides[index];
   const scrollImage = scrollImages && slide.kind === "image";
   const showPreviews = Boolean(leadWith && orderedSlides.length > 1);
-  const fullSizeImage = leadWith && slide.kind === "image" ? slide.src : undefined;
+  const fullSizeImage = slide.kind === "image" ? slide.src : undefined;
   const caption = showPreviews && fullSizeImage ? undefined : slide.caption;
 
   function moveSlide(direction: number) {

@@ -5,13 +5,24 @@ import { accelerationSimulator, featuredProjects, moreProjects } from "../conten
 function SimulatorContribution() {
   return (
     <aside className="capstone-contribution" aria-labelledby={accelerationSimulator.id}>
-      <div className="capstone-contribution-copy">
-        <p className="kicker">My game contribution</p>
-        <h4 id={accelerationSimulator.id}>{accelerationSimulator.title}</h4>
-        <p>{accelerationSimulator.description}</p>
-        {accelerationSimulator.stack && (
-          <p className="project-stack">{accelerationSimulator.stack.join(" · ")}</p>
-        )}
+      <div className="project-body">
+        <div className="project-overview">
+          <p className="kicker">My game contribution</p>
+          <h4 id={accelerationSimulator.id}>{accelerationSimulator.title}</h4>
+          <p>{accelerationSimulator.description}</p>
+          {accelerationSimulator.stack && (
+            <p className="project-stack">{accelerationSimulator.stack.join(" · ")}</p>
+          )}
+          {accelerationSimulator.links && accelerationSimulator.links.length > 0 && (
+            <div className="project-links">
+              {accelerationSimulator.links.map(({ href, label }) => (
+                <a key={href} className="button button-primary" href={href}>
+                  {label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
       {accelerationSimulator.media && (
         <ProjectGallery title={accelerationSimulator.title} slides={accelerationSimulator.media} leadWith="image" />

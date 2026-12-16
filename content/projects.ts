@@ -56,9 +56,23 @@ export const accelerationSimulator: Project = {
   id: "acceleration-simulator",
   title: "Acceleration Simulator",
   description:
-    "I built a physics game that pairs a phone with a desktop session using a QR code. Students move the phone and see its acceleration plotted in real time.",
-  stack: ["Supabase Realtime", "Chart.js"],
-  media: [],
+    "I built Acceleration Simulator for the LLNL STEM Games portal to help students connect everyday movement with the acceleration graphs they study in physics. Students pair a phone with a computer using a QR code, then use the phone’s accelerometer to graph their movement in real time. They can match patterns for walking, running, or jumping, or capture a snippet of their own data for AI analysis. After a level or a successful match, students answer a checkpoint question and get AI feedback that explains the physics behind what they observed.",
+  stack: ["JavaScript", "HTML", "CSS", "Preact", "Vite", "Supabase Realtime", "Chart.js", "Cloudflare Workers AI"],
+  links: [
+    {
+      label: "Play Acceleration Simulator",
+      href: "https://cse-335.github.io/human-motion-simulator/index.html",
+    },
+  ],
+  media: [
+    {
+      kind: "image",
+      src: "/portfolio/media/acceleration-simulator/motion-matching.png",
+      alt: "Human Motion Matching screen with a walking acceleration chart above the live phone sensor chart.",
+      width: 1875,
+      height: 1219,
+    },
+  ],
 };
 
 export const featuredProjects: readonly Project[] = [

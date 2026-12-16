@@ -357,23 +357,13 @@ h3 {
 }
 
 .capstone-contribution {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
-  align-items: start;
-  gap: clamp(1rem, 3vw, 2.2rem);
-  padding: clamp(1.2rem, 3vw, 2.2rem);
   background: var(--dark);
   color: var(--on-dark);
 }
 
-.capstone-contribution-copy:only-child {
-  grid-column: 1 / -1;
-  max-width: 43rem;
-}
-
 .capstone-contribution h4 {
-  margin: 0.6rem 0 0;
-  font: 400 clamp(1.65rem, 3vw, 2.45rem)/1.07 var(--serif);
+  margin: 0;
+  font: 400 clamp(1.75rem, 2.55vw, 2.3rem)/1.07 var(--serif);
   letter-spacing: -0.035em;
 }
 
@@ -381,13 +371,13 @@ h3 {
   color: var(--on-dark-muted);
 }
 
-.capstone-contribution-copy > p:not(.kicker) {
-  margin-block: 0.6rem;
+.capstone-contribution .kicker,
+.capstone-contribution figcaption a {
+  color: var(--highlight);
 }
 
-.capstone-contribution .kicker,
-.capstone-contribution a {
-  color: var(--highlight);
+.capstone-contribution .button-primary {
+  border-color: var(--on-dark-line);
 }
 
 .capstone-contribution :focus-visible {
@@ -403,15 +393,12 @@ h3 {
 }
 
 .capstone-contribution .project-gallery {
-  grid-column: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  border-top-color: var(--on-dark-line);
+  background: #1e1129;
 }
 
 .capstone-contribution .gallery-stage {
   border: 1px solid var(--on-dark-line);
-  background: #1e1129;
 }
 
 .capstone-contribution .project-gallery figcaption {
@@ -691,7 +678,8 @@ h3 {
   background: var(--tint);
 }
 
-.project-grid .project-overview {
+.project-grid .project-overview,
+.capstone-contribution .project-overview {
   max-width: 42rem;
 }
 
@@ -853,7 +841,7 @@ h3 {
   }
 
   .hero, .background, .capstone > .project-body,
-  .feature > .project-body, .capstone-contribution {
+  .feature > .project-body {
     grid-template-columns: minmax(0, 1fr);
   }
 
