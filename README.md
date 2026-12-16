@@ -30,4 +30,4 @@ Place shareable files under `public/media/` and add them in display order to the
 - Add the main walkthrough and portal screenshots to the LLNL STEM Games Portal's `media` array in `featuredProjects`. The gallery leads with the first video and uses labeled thumbnails to switch between items.
 - Add gameplay screenshots and any shorter clips to `accelerationSimulator.media`. The first screenshot leads this gallery. Keep each project's files in its own folder under `public/media/`.
 - Both media kinds accept a short visible `caption`. Empty galleries stay hidden until files are configured.
-- MerchantTablet is a separate, video-only entry. Keep Jayu merchant tools media on its own card.
+- MerchantTablet is a separate, video-only entry.

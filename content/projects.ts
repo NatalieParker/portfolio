@@ -30,6 +30,7 @@ export type Project<Media extends ProjectMedia = ProjectMedia> = {
   category?: string;
   stack?: readonly string[];
   contributions?: readonly string[];
+  expandContributionsOnDesktop?: boolean;
   links?: readonly ProjectLink[];
   illustration?: "tv" | "space" | "graph";
   media?: readonly Media[];
@@ -38,12 +39,17 @@ export type Project<Media extends ProjectMedia = ProjectMedia> = {
 const merchantTablet: Project<ProjectVideo> = {
   id: "merchant-tablet",
   title: "MerchantTablet",
-  category: "Android app · Java",
-  description: "I led development of a published Android tablet app that lets merchants award loyalty points at checkout.",
+  category: "Android tablet app",
+  description:
+    "I led development of a native Android tablet app published on Google Play that helps store staff award loyalty points at checkout. Staff enter a customer’s phone number to award points, and stores can configure how purchase amounts translate into points. The app confirms the award and shows the customer’s progress toward rewards.",
+  stack: ["Java", "XML", "Android SDK", "AndroidX", "Material Components", "Firebase Authentication", "Retrofit", "Gradle"],
   contributions: [
-    "Integrated Firebase sign-in, employee verification, and REST APIs.",
-    "Built loyalty transactions, input validation, and error feedback.",
+    "Built the checkout flow, including customer phone entry, configurable spending-to-points calculations, and reward progress screens.",
+    "Integrated Firebase Authentication for merchant sign-in and built the employee verification workflow.",
+    "Connected the app to existing REST APIs with Retrofit to load store settings and submit loyalty transactions asynchronously.",
+    "Added form validation, success confirmations, and clear error messages for failed transactions.",
   ],
+  expandContributionsOnDesktop: true,
   links: [
     {
       label: "View MerchantTablet code",

@@ -11,6 +11,7 @@ type ProjectCardProps = {
 export default function ProjectCard({ project, variant, sideContent }: ProjectCardProps) {
   const { title, description, category, stack, contributions, illustration, links } = project;
   const isCapstone = variant === "capstone";
+  const staticContributions = isCapstone || project.expandContributionsOnDesktop;
   const contributionTitle = isCapstone ? "My portal contributions" : "My contribution";
   const contributionList = contributions && (
     <ul>
@@ -45,14 +46,14 @@ export default function ProjectCard({ project, variant, sideContent }: ProjectCa
         </div>
         {contributionList && (
           <>
-            {isCapstone && (
-              <div className="project-contributions portal-contributions-desktop">
-                <h4 className="portal-contributions-heading">{contributionTitle}</h4>
+            {staticContributions && (
+              <div className="project-contributions contributions-desktop">
+                <h4 className="contributions-heading">{contributionTitle}</h4>
                 {contributionList}
               </div>
             )}
             <details
-              className={isCapstone ? "project-contributions portal-contributions-mobile" : "project-contributions"}
+              className={staticContributions ? "project-contributions contributions-mobile" : "project-contributions"}
               open={variant !== undefined}
             >
               <summary>{contributionTitle}</summary>
